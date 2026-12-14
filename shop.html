@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop groceries — FreshCart</title><meta name="description" content="FreshCart — farm-fresh groceries delivered across Dhaka in as little as 45 minutes.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚚 Free delivery on orders over ৳1,000 · Code <b>FRESH10</b> for 10% off</span><span>Open daily 7 AM – 11 PM · Hotline 16247</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Fresh<span>Cart</span></a>
+<div class="deliver">Delivering in 45 min<strong id="deliver-area">Dhanmondi, Dhaka</strong></div>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search tomatoes, milk, sourdough…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Basket<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="active">Shop</a><a href="deals.html" class="">Deals</a><a href="plans.html" class="">Weekly Boxes</a><a href="recipes.html" class="">Recipes</a><a href="delivery.html" class="">Delivery</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="page-hero"><div class="wrap"><h1>Shop groceries</h1><p class="sub" id="shop-sub">2,400+ products across eight aisles. Prices include VAT.</p></div></div>
+<section class="wrap">
+<div class="toolbar" id="cat-chips"></div>
+<div class="toolbar"><div class="grow"><input type="text" id="q" placeholder="Search within the shop…"></div>
+<label style="font-weight:600"><input type="checkbox" id="deals-only" style="width:auto"> Deals only</label>
+<select id="sort"><option value="pop">Sort: Most popular</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="rating">Highest rated</option><option value="off">Biggest discount</option></select></div>
+<p class="sub" id="count" style="margin-bottom:16px"></p>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" style="display:none"><div class="big">🧺</div><h3>Nothing matches that search</h3><p>Try a different word, or browse an aisle above.</p></div>
+</section>
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Fresh<span>Cart</span></div><p style="margin-top:12px">Farm-fresh groceries from 340+ Bangladeshi partner farms, delivered across Dhaka in as little as 45 minutes — picked, packed and chilled with care since 2021.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All products</a><a href="deals.html">Today's deals</a><a href="plans.html">Weekly boxes</a><a href="recipes.html">Recipes</a></div>
+<div><h4>Help</h4><a href="delivery.html">Delivery areas & slots</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>FreshCart HQ</h4><p>House 12, Road 5, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>hello@freshcart.com.bd<br>Hotline: 16247 (7 AM – 11 PM)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> FreshCart Ltd. All prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="basket-ribbon"><span id="ribbon-text"></span><a href="cart.html">View basket →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+const params=new URLSearchParams(location.search);
+let cat=params.get("cat")||"All";document.getElementById("q").value=params.get("q")||"";
+function renderChips(){document.getElementById("cat-chips").innerHTML=["All",...CATEGORIES].map(c=>`<button class="chip ${c===cat?"on":""}" onclick="cat='${c}';renderChips();render()">${c}</button>`).join("")}
+function render(){let list=PRODUCTS.filter(p=>(cat==="All"||p.cat===cat));
+ const q=document.getElementById("q").value.trim().toLowerCase();
+ if(q)list=list.filter(p=>(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q));
+ if(document.getElementById("deals-only").checked)list=list.filter(p=>(1-p.price/p.old)>=0.2);
+ const s=document.getElementById("sort").value;
+ if(s==="price-asc")list.sort((a,b)=>a.price-b.price);else if(s==="price-desc")list.sort((a,b)=>b.price-a.price);
+ else if(s==="rating")list.sort((a,b)=>b.rating-a.rating);else if(s==="off")list.sort((a,b)=>(1-b.price/b.old)-(1-a.price/a.old));
+ else list.sort((a,b)=>b.reviews-a.reviews);
+ document.getElementById("grid").innerHTML=list.map(cardHTML).join("");
+ document.getElementById("empty").style.display=list.length?"none":"block";
+ document.getElementById("count").textContent=list.length+" product"+(list.length===1?"":"s")+(cat!=="All"?" in "+cat:"")+(q?' matching "'+q+'"':"");}
+["q","sort","deals-only"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+renderChips();render();
+</script></body></html>

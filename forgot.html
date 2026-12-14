@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reset password — FreshCart</title><meta name="description" content="FreshCart — farm-fresh groceries delivered across Dhaka in as little as 45 minutes.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚚 Free delivery on orders over ৳1,000 · Code <b>FRESH10</b> for 10% off</span><span>Open daily 7 AM – 11 PM · Hotline 16247</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Fresh<span>Cart</span></a>
+<div class="deliver">Delivering in 45 min<strong id="deliver-area">Dhanmondi, Dhaka</strong></div>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search tomatoes, milk, sourdough…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Basket<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Shop</a><a href="deals.html" class="">Deals</a><a href="plans.html" class="">Weekly Boxes</a><a href="recipes.html" class="">Recipes</a><a href="delivery.html" class="">Delivery</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="wrap"><div class="form-card"><h1>Reset password</h1><p class="sub">Enter your account email and choose a new password. A confirmation will be sent to your inbox.</p>
+<label class="f">Email</label><input type="email" id="email" placeholder="you@example.com">
+<label class="f">New password</label><input type="password" id="password" placeholder="At least 6 characters">
+<label class="f">Confirm new password</label><input type="password" id="password2" placeholder="Repeat password">
+<p class="err-msg" id="err"></p><button class="btn green" onclick="reset()">Reset password</button>
+<p style="margin-top:18px;text-align:center" class="sub">Remembered it? <a href="login.html" style="color:var(--green);font-weight:700">Sign in</a></p>
+</div></div>
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Fresh<span>Cart</span></div><p style="margin-top:12px">Farm-fresh groceries from 340+ Bangladeshi partner farms, delivered across Dhaka in as little as 45 minutes — picked, packed and chilled with care since 2021.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All products</a><a href="deals.html">Today's deals</a><a href="plans.html">Weekly boxes</a><a href="recipes.html">Recipes</a></div>
+<div><h4>Help</h4><a href="delivery.html">Delivery areas & slots</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>FreshCart HQ</h4><p>House 12, Road 5, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>hello@freshcart.com.bd<br>Hotline: 16247 (7 AM – 11 PM)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> FreshCart Ltd. All prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="basket-ribbon"><span id="ribbon-text"></span><a href="cart.html">View basket →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+function reset(){const email=document.getElementById("email").value.trim().toLowerCase(),pw=document.getElementById("password").value,pw2=document.getElementById("password2").value,e=document.getElementById("err");
+ const users=store.get("users",{});
+ if(!users[email]){e.textContent="No account found for that email.";return}
+ if(pw.length<6){e.textContent="Password must be at least 6 characters.";return}
+ if(pw!==pw2){e.textContent="Passwords do not match.";return}
+ users[email].pw=hash(email+":"+pw);store.set("users",users);
+ toast("Password reset — sign in with your new password");
+ setTimeout(()=>location.href="login.html",800)}
+</script></body></html>

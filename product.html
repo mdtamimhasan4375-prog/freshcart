@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product — FreshCart</title><meta name="description" content="FreshCart — farm-fresh groceries delivered across Dhaka in as little as 45 minutes.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚚 Free delivery on orders over ৳1,000 · Code <b>FRESH10</b> for 10% off</span><span>Open daily 7 AM – 11 PM · Hotline 16247</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Fresh<span>Cart</span></a>
+<div class="deliver">Delivering in 45 min<strong id="deliver-area">Dhanmondi, Dhaka</strong></div>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search tomatoes, milk, sourdough…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Basket<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="active">Shop</a><a href="deals.html" class="">Deals</a><a href="plans.html" class="">Weekly Boxes</a><a href="recipes.html" class="">Recipes</a><a href="delivery.html" class="">Delivery</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+<section class="wrap" id="prod"></section><section class="wrap"><div class="sec-head"><h2>You may also need</h2></div><div class="grid" id="related"></div></section>
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Fresh<span>Cart</span></div><p style="margin-top:12px">Farm-fresh groceries from 340+ Bangladeshi partner farms, delivered across Dhaka in as little as 45 minutes — picked, packed and chilled with care since 2021.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All products</a><a href="deals.html">Today's deals</a><a href="plans.html">Weekly boxes</a><a href="recipes.html">Recipes</a></div>
+<div><h4>Help</h4><a href="delivery.html">Delivery areas & slots</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>FreshCart HQ</h4><p>House 12, Road 5, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>hello@freshcart.com.bd<br>Hotline: 16247 (7 AM – 11 PM)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> FreshCart Ltd. All prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="basket-ribbon"><span id="ribbon-text"></span><a href="cart.html">View basket →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+const p=byId(new URLSearchParams(location.search).get("id"))||PRODUCTS[0];
+document.title=p.name+" — FreshCart";
+const off=Math.round((1-p.price/p.old)*100);
+document.getElementById("prod").innerHTML=`<p class="sub" style="margin-bottom:16px"><a href="shop.html">Shop</a> › <a href="shop.html?cat=${encodeURIComponent(p.cat)}">${p.cat}</a> › ${p.name}</p>
+<div class="two-col"><div class="panel" style="padding:0;overflow:hidden"><img src="images/${p.img}" alt="${p.name}" style="width:100%;height:440px;object-fit:cover"></div>
+<div class="panel"><span class="cat">${p.cat}</span><h1 style="font-size:1.9rem;margin:6px 0">${p.name}</h1>
+<div class="rating">★ ${p.rating} <span>(${p.reviews.toLocaleString()} reviews)</span></div>
+<p style="margin:14px 0;color:var(--muted)">${p.desc}</p>
+<div style="display:flex;align-items:baseline;gap:12px"><strong style="font-size:2rem;color:var(--green)">${money(p.price)}</strong><s class="sub">${money(p.old)}</s><span class="off" style="position:static">${off}% OFF</span></div>
+<p class="sub">${p.unit} · Origin: ${p.origin}</p>
+<div style="display:flex;gap:12px;align-items:center;margin:20px 0"><div data-stepper="${p.id}">${stepperHTML(p.id)}</div>
+<button class="btn ghost" onclick="toggleWish('${p.id}',this)">♥ Save</button></div>
+<div class="summary-row"><span>🚚 Delivery</span><b>45 min express · free over ৳1,000</b></div>
+<div class="summary-row"><span>🧊 Cold chain</span><b>Packed chilled, 4°C boxes</b></div>
+<div class="summary-row"><span>↩️ Freshness promise</span><b>Not fresh? Instant refund, no return needed</b></div>
+<div class="summary-row"><span>💳 Payment</span><b>bKash · Nagad · Card · Cash</b></div>
+</div></div>`;
+document.getElementById("related").innerHTML=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(PRODUCTS.filter(x=>x.cat!==p.cat)).slice(0,4).map(cardHTML).join("");
+</script></body></html>

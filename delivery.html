@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery areas & slots — FreshCart</title><meta name="description" content="FreshCart — farm-fresh groceries delivered across Dhaka in as little as 45 minutes.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚚 Free delivery on orders over ৳1,000 · Code <b>FRESH10</b> for 10% off</span><span>Open daily 7 AM – 11 PM · Hotline 16247</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Fresh<span>Cart</span></a>
+<div class="deliver">Delivering in 45 min<strong id="deliver-area">Dhanmondi, Dhaka</strong></div>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search tomatoes, milk, sourdough…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Basket<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Shop</a><a href="deals.html" class="">Deals</a><a href="plans.html" class="">Weekly Boxes</a><a href="recipes.html" class="">Recipes</a><a href="delivery.html" class="active">Delivery</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="page-hero"><div class="wrap"><h1>Delivery areas & slots</h1><p class="sub">45-minute express across central Dhaka, scheduled 2-hour windows everywhere we serve.</p></div></div>
+<section class="wrap"><div class="two-col">
+<div class="panel"><h3>Check your area</h3><p class="sub">Enter your postcode to see delivery options at your address.</p>
+<label class="f">Postcode</label><div style="display:flex;gap:8px"><input type="text" id="pc" placeholder="e.g. 1205" maxlength="4"><button class="btn green" onclick="checkPc()">Check</button></div>
+<p id="pc-result" style="margin-top:14px;font-weight:600"></p>
+<h3 style="margin-top:28px">Areas we serve</h3><div class="radio-row" id="areas" style="margin-top:10px"></div></div>
+<div class="panel"><h3>Today's remaining slots</h3><div id="slot-list"></div>
+<p class="sub" style="margin-top:14px;font-size:.9rem">Express (45 min) fee ৳80 · Scheduled fee ৳60 · Free over ৳1,000. Slots close 30 minutes before start.</p></div>
+</div>
+<div class="gallery" style="margin-top:28px">
+<img src="images/delivery.jpg" alt="FreshCart rider handing over a grocery box"><img src="images/bag.jpg" alt="Reusable FreshCart tote">
+<img src="images/aisle.jpg" alt="Inside the FreshCart store"><img src="images/market.jpg" alt="Fresh produce shelves"></div>
+</section>
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Fresh<span>Cart</span></div><p style="margin-top:12px">Farm-fresh groceries from 340+ Bangladeshi partner farms, delivered across Dhaka in as little as 45 minutes — picked, packed and chilled with care since 2021.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All products</a><a href="deals.html">Today's deals</a><a href="plans.html">Weekly boxes</a><a href="recipes.html">Recipes</a></div>
+<div><h4>Help</h4><a href="delivery.html">Delivery areas & slots</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>FreshCart HQ</h4><p>House 12, Road 5, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>hello@freshcart.com.bd<br>Hotline: 16247 (7 AM – 11 PM)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> FreshCart Ltd. All prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="basket-ribbon"><span id="ribbon-text"></span><a href="cart.html">View basket →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+document.getElementById("areas").innerHTML=AREAS.map(a=>`<button class="radio-pill" onclick="toast('Delivering to ${a} in ~45 minutes');document.getElementById('deliver-area').textContent='${a}, Dhaka'">${a}</button>`).join("");
+document.getElementById("slot-list").innerHTML=SLOTS.map((s,i)=>`<div class="summary-row"><span>${s}</span><b style="color:${i===0?"var(--orange)":"var(--green)"}">${i===0?"Almost full":"Available"}</b></div>`).join("");
+function checkPc(){const v=document.getElementById("pc").value.trim(),r=document.getElementById("pc-result");
+ if(!/^\d{4}$/.test(v)){r.textContent="Please enter a 4-digit postcode.";r.style.color="#c62828";return}
+ if(v.startsWith("12")){r.textContent="✓ Great news — express 45-minute delivery is available at "+v+".";r.style.color="var(--green)"}
+ else if(v.startsWith("13")||v.startsWith("11")){r.textContent="✓ Scheduled 2-hour delivery windows are available at "+v+".";r.style.color="var(--green)"}
+ else{r.textContent="We're not in "+v+" yet — join the waitlist from the contact page and we'll email you at launch.";r.style.color="var(--orange)"}}
+</script></body></html>

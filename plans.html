@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly boxes — FreshCart</title><meta name="description" content="FreshCart — farm-fresh groceries delivered across Dhaka in as little as 45 minutes.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚚 Free delivery on orders over ৳1,000 · Code <b>FRESH10</b> for 10% off</span><span>Open daily 7 AM – 11 PM · Hotline 16247</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Fresh<span>Cart</span></a>
+<div class="deliver">Delivering in 45 min<strong id="deliver-area">Dhanmondi, Dhaka</strong></div>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search tomatoes, milk, sourdough…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Basket<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Shop</a><a href="deals.html" class="">Deals</a><a href="plans.html" class="active">Weekly Boxes</a><a href="recipes.html" class="">Recipes</a><a href="delivery.html" class="">Delivery</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="page-hero"><div class="wrap"><h1>Weekly boxes</h1><p class="sub">The week's essentials, curated by our buyers and delivered every Friday. Pause, skip or cancel anytime — no questions, no fees.</p></div></div>
+<section class="wrap"><div class="plan-grid" id="plans"></div>
+<div class="panel" style="margin-top:28px"><h3>How weekly boxes work</h3>
+<div class="steps" style="grid-template-columns:repeat(3,1fr)">
+<div class="step"><div class="num">1</div><h3>Choose your box</h3><p>Subscribe once. We charge only when your box ships each Friday morning.</p></div>
+<div class="step"><div class="num">2</div><h3>Swap anything</h3><p>Wednesday 8 PM we email the contents — swap up to 5 items for anything in the shop.</p></div>
+<div class="step"><div class="num">3</div><h3>Pause anytime</h3><p>Travelling? Pause from your dashboard in one tap. Resume whenever you're back.</p></div></div></div></section>
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Fresh<span>Cart</span></div><p style="margin-top:12px">Farm-fresh groceries from 340+ Bangladeshi partner farms, delivered across Dhaka in as little as 45 minutes — picked, packed and chilled with care since 2021.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All products</a><a href="deals.html">Today's deals</a><a href="plans.html">Weekly boxes</a><a href="recipes.html">Recipes</a></div>
+<div><h4>Help</h4><a href="delivery.html">Delivery areas & slots</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>FreshCart HQ</h4><p>House 12, Road 5, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>hello@freshcart.com.bd<br>Hotline: 16247 (7 AM – 11 PM)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> FreshCart Ltd. All prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="basket-ribbon"><span id="ribbon-text"></span><a href="cart.html">View basket →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+const PLANS=[
+ {id:"veg",name:"Seasonal Veg Box",price:899,old:1150,img:"vegetables.jpg",pop:false,items:["8–10 seasonal vegetables (6kg+)","Free-range eggs, 12 pcs","Fresh coriander & green chillies","Recipe card for the week","Free Friday delivery"]},
+ {id:"family",name:"Family Essentials Box",price:2499,old:3100,img:"hero.jpg",pop:true,items:["Vegetables + fruits (10kg+)","Milk 4L, eggs 24 pcs, bread 2 loaves","Rice 5kg & seasonal dal","Chicken 1.5kg, chilled","Free delivery + priority slots"]},
+ {id:"fruit",name:"Fruit Lovers Box",price:1499,old:1900,img:"fruits.jpg",pop:false,items:["6 seasonal fruits (5kg+)","One imported treat each week","Cold-pressed juice 1L","Ripeness guide in every box","Free Friday delivery"]}];
+function render(){const subs=store.get("subs",[]);
+ document.getElementById("plans").innerHTML=PLANS.map(p=>{const active=subs.find(s=>s.id===p.id&&s.active);
+ return `<div class="plan ${p.pop?"pop":""}"><img src="images/${p.img}" alt="${p.name}"><div class="body">
+ ${p.pop?'<span class="badge" style="position:static">MOST POPULAR</span>':""}
+ <h3 style="font-size:1.35rem;margin:8px 0">${p.name}</h3>
+ <div><strong style="font-size:1.7rem;color:var(--green)">${money(p.price)}</strong> <s class="sub">${money(p.old)}</s> <span class="sub">/ week</span></div>
+ <ul>${p.items.map(i=>`<li>${i}</li>`).join("")}</ul>
+ ${active?`<button class="btn ghost" style="width:100%" onclick="pausePlan('${p.id}')">Subscribed ✓ — pause box</button>`
+ :`<button class="btn ${p.pop?"":"green"}" style="width:100%" onclick="subscribe('${p.id}')">Subscribe — first box Friday</button>`}
+ </div></div>`}).join("")}
+function subscribe(id){if(!requireAuth("plans.html"))return;const subs=store.get("subs",[]).filter(s=>s.id!==id);
+ subs.push({id,active:true,since:new Date().toISOString()});store.set("subs",subs);toast("Subscribed! Your first box arrives this Friday");render()}
+function pausePlan(id){const subs=store.get("subs",[]);const s=subs.find(x=>x.id===id);if(s)s.active=false;store.set("subs",subs);toast("Box paused — resume anytime from your dashboard");render()}
+render();
+</script></body></html>

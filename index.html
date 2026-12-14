@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farm-fresh groceries in 45 minutes — FreshCart</title><meta name="description" content="FreshCart — farm-fresh groceries delivered across Dhaka in as little as 45 minutes.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚚 Free delivery on orders over ৳1,000 · Code <b>FRESH10</b> for 10% off</span><span>Open daily 7 AM – 11 PM · Hotline 16247</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Fresh<span>Cart</span></a>
+<div class="deliver">Delivering in 45 min<strong id="deliver-area">Dhanmondi, Dhaka</strong></div>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search tomatoes, milk, sourdough…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Basket<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="active">Home</a><a href="shop.html" class="">Shop</a><a href="deals.html" class="">Deals</a><a href="plans.html" class="">Weekly Boxes</a><a href="recipes.html" class="">Recipes</a><a href="delivery.html" class="">Delivery</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="wrap"><div class="hero"><div class="hero-copy">
+<span class="pill">⚡ Average delivery today: 43 minutes</span>
+<h1>The bazaar, without the bazaar.</h1>
+<p>Vegetables picked this morning, milk bottled today, bread out of the oven at dawn — delivered to your door across Dhaka, still cold and crisp.</p>
+<a class="btn" href="shop.html">Start shopping</a> <a class="btn white" href="deals.html">Today's deals</a>
+<div class="stats"><div><b>4.8★</b><span>62,400+ reviews</span></div><div><b>340+</b><span>partner farms</span></div><div><b>45 min</b><span>avg. delivery</span></div><div><b>1.2M</b><span>orders delivered</span></div></div>
+</div><img src="images/hero.jpg" alt="Fresh groceries being packed into a FreshCart box"></div></div>
+
+<section class="wrap"><div class="sec-head"><div><h2>Shop by aisle</h2><p class="sub">Eight aisles, 2,400+ products, restocked three times a day.</p></div><a href="shop.html" style="font-weight:700;color:var(--green)">View everything →</a></div>
+<div class="cat-grid"><a class="cat-tile" href="shop.html?cat=Fruits"><img src="images/fruits.jpg" alt="Fruits">Fruits</a><a class="cat-tile" href="shop.html?cat=Vegetables"><img src="images/vegetables.jpg" alt="Vegetables">Vegetables</a><a class="cat-tile" href="shop.html?cat=Dairy & Eggs"><img src="images/milk.jpg" alt="Dairy & Eggs">Dairy & Eggs</a><a class="cat-tile" href="shop.html?cat=Bakery"><img src="images/bread.jpg" alt="Bakery">Bakery</a><a class="cat-tile" href="shop.html?cat=Meat & Frozen"><img src="images/pizza.jpg" alt="Meat & Frozen">Meat & Frozen</a><a class="cat-tile" href="shop.html?cat=Pantry"><img src="images/spices.jpg" alt="Pantry">Pantry</a><a class="cat-tile" href="shop.html?cat=Drinks"><img src="images/juice.jpg" alt="Drinks">Drinks</a><a class="cat-tile" href="shop.html?cat=Sweets"><img src="images/cake.jpg" alt="Sweets">Sweets</a></div></section>
+
+<section class="wrap"><div class="sec-head"><div><h2>Fresh this morning</h2><p class="sub">Picked, baked and bottled today — when it's gone, it's gone.</p></div></div>
+<div class="grid" id="fresh-grid"></div></section>
+
+<section class="wrap"><div class="promo">
+<div class="promo-card"><img src="images/vegetables.jpg" alt="Fresh vegetables"><div class="inner"><h3>10% off your first three orders</h3><p>New to FreshCart? Use this code at checkout.</p><span class="code" onclick="navigator.clipboard&&navigator.clipboard.writeText('FRESH10');toast('Code FRESH10 copied')">FRESH10 ⧉</span></div></div>
+<div class="promo-card"><img src="images/basket.jpg" alt="Basket of farm vegetables"><div class="inner"><h3>Weekly Veg Box from ৳899</h3><p>Seasonal vegetables for a family of four, every Friday. Pause anytime.</p><a class="code" href="plans.html">See weekly boxes →</a></div></div>
+</div></section>
+
+<section class="wrap"><div class="sec-head"><div><h2>Best sellers this week</h2><p class="sub">What Dhaka is actually putting in the basket.</p></div></div>
+<div class="grid" id="best-grid"></div></section>
+
+<section class="wrap"><div class="sec-head"><div><h2>How FreshCart works</h2></div></div>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>Fill your basket</h3><p>Browse aisles or search. Prices are the same as our Dhanmondi store — no online markup.</p></div>
+<div class="step"><div class="num">2</div><h3>Pick a slot</h3><p>45-minute express, or schedule up to 3 days ahead in 2-hour windows that suit your day.</p></div>
+<div class="step"><div class="num">3</div><h3>We hand-pick it</h3><p>Trained pickers check every tomato and sniff every mango. Not happy? Tell us your substitution rules.</p></div>
+<div class="step"><div class="num">4</div><h3>Chilled to your door</h3><p>Insulated boxes keep dairy at 4°C. Pay by bKash, Nagad, card or cash — and rate your rider.</p></div>
+</div></section>
+
+<section class="wrap"><div class="sec-head"><div><h2>From tonight's kitchen</h2><p class="sub">Recipes with one-tap ingredient baskets.</p></div><a href="recipes.html" style="font-weight:700;color:var(--green)">All recipes →</a></div>
+<div class="grid" id="recipe-grid" style="grid-template-columns:repeat(3,1fr)"></div></section>
+
+<section class="wrap"><div class="sec-head"><div><h2>Dhaka trusts FreshCart</h2></div></div>
+<div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>"The spinach arrives washed and actually crisp. I have stopped going to the kitchen market on weekdays entirely."</p><b>Farhana Rahman</b><span>Dhanmondi · 214 orders</span></div>
+<div class="review"><div class="stars">★★★★★</div><p>"Ordered at 6:40 PM, cooking by 7:30. The substitution note I left — 'no coriander, extra chillies' — was followed exactly."</p><b>Arif Chowdhury</b><span>Uttara · 96 orders</span></div>
+<div class="review"><div class="stars">★★★★★</div><p>"Milk tastes like the milk from my village. My mother-in-law asked where I buy it, which says everything."</p><b>Nusrat Jahan</b><span>Mirpur · 158 orders</span></div>
+</div></section>
+
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Fresh<span>Cart</span></div><p style="margin-top:12px">Farm-fresh groceries from 340+ Bangladeshi partner farms, delivered across Dhaka in as little as 45 minutes — picked, packed and chilled with care since 2021.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All products</a><a href="deals.html">Today's deals</a><a href="plans.html">Weekly boxes</a><a href="recipes.html">Recipes</a></div>
+<div><h4>Help</h4><a href="delivery.html">Delivery areas & slots</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>FreshCart HQ</h4><p>House 12, Road 5, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>hello@freshcart.com.bd<br>Hotline: 16247 (7 AM – 11 PM)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> FreshCart Ltd. All prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="basket-ribbon"><span id="ribbon-text"></span><a href="cart.html">View basket →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+const fresh=PRODUCTS.filter(p=>["Fresh today","Baked 5 AM","Daily fresh"].includes(p.badge)).slice(0,8);
+document.getElementById("fresh-grid").innerHTML=(fresh.length?fresh:PRODUCTS.slice(0,8)).map(cardHTML).join("");
+document.getElementById("best-grid").innerHTML=[...PRODUCTS].sort((a,b)=>b.reviews-a.reviews).slice(0,8).map(cardHTML).join("");
+document.getElementById("recipe-grid").innerHTML=RECIPES.slice(0,3).map(r=>`<article class="card"><a class="card-img" href="recipes.html"><img src="images/${r.img}" alt="${r.name}"></a><div class="card-body"><span class="cat">${r.time} · ${r.level}</span><a class="card-name" href="recipes.html">${r.name}</a><p class="sub" style="font-size:.92rem">${r.text}</p></div></article>`).join("");
+</script></body></html>

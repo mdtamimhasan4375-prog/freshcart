@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — FreshCart</title><meta name="description" content="FreshCart — farm-fresh groceries delivered across Dhaka in as little as 45 minutes.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚚 Free delivery on orders over ৳1,000 · Code <b>FRESH10</b> for 10% off</span><span>Open daily 7 AM – 11 PM · Hotline 16247</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Fresh<span>Cart</span></a>
+<div class="deliver">Delivering in 45 min<strong id="deliver-area">Dhanmondi, Dhaka</strong></div>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search tomatoes, milk, sourdough…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Basket<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Shop</a><a href="deals.html" class="">Deals</a><a href="plans.html" class="">Weekly Boxes</a><a href="recipes.html" class="">Recipes</a><a href="delivery.html" class="">Delivery</a><a href="about.html" class="">About</a><a href="contact.html" class="active">Contact</a></div></nav></header>
+
+<div class="page-hero"><div class="wrap"><h1>Contact us</h1><p class="sub">Real humans, 7 AM – 11 PM, every day. Average first reply: 12 minutes.</p></div></div>
+<section class="wrap"><div class="two-col">
+<div class="panel"><h3>Send a message</h3>
+<label class="f">Your name</label><input type="text" id="c-name" placeholder="Full name">
+<label class="f">Email or phone</label><input type="text" id="c-contact" placeholder="you@example.com or 01XXXXXXXXX">
+<label class="f">Topic</label><select id="c-topic"><option>Order issue</option><option>Product quality</option><option>Weekly box</option><option>New delivery area</option><option>Careers</option><option>Other</option></select>
+<label class="f">Message</label><textarea id="c-msg" rows="5" placeholder="How can we help?"></textarea>
+<p class="err-msg" id="c-err"></p><button class="btn green" onclick="sendMsg()">Send message</button></div>
+<div class="panel"><h3>Reach us directly</h3>
+<div class="summary-row"><span>📞 Hotline</span><b>16247</b></div>
+<div class="summary-row"><span>✉️ Email</span><b>hello@freshcart.com.bd</b></div>
+<div class="summary-row"><span>🏬 Store & HQ</span><b>House 12, Road 5, Dhanmondi, Dhaka 1205</b></div>
+<div class="summary-row"><span>🕖 Hours</span><b>Daily 7 AM – 11 PM</b></div>
+<img src="images/aisle.jpg" alt="FreshCart store aisle" style="border-radius:14px;margin-top:16px;height:200px;width:100%;object-fit:cover"></div>
+</div></section>
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Fresh<span>Cart</span></div><p style="margin-top:12px">Farm-fresh groceries from 340+ Bangladeshi partner farms, delivered across Dhaka in as little as 45 minutes — picked, packed and chilled with care since 2021.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All products</a><a href="deals.html">Today's deals</a><a href="plans.html">Weekly boxes</a><a href="recipes.html">Recipes</a></div>
+<div><h4>Help</h4><a href="delivery.html">Delivery areas & slots</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>FreshCart HQ</h4><p>House 12, Road 5, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>hello@freshcart.com.bd<br>Hotline: 16247 (7 AM – 11 PM)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> FreshCart Ltd. All prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="basket-ribbon"><span id="ribbon-text"></span><a href="cart.html">View basket →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+function sendMsg(){const n=document.getElementById("c-name").value.trim(),c=document.getElementById("c-contact").value.trim(),m=document.getElementById("c-msg").value.trim(),e=document.getElementById("c-err");
+ if(n.length<2){e.textContent="Please enter your name.";return}
+ if(!(/@/.test(c)||/^01[3-9]\d{8}$/.test(c))){e.textContent="Enter a valid email or 11-digit mobile number.";return}
+ if(m.length<10){e.textContent="Please write a little more so we can help (10+ characters).";return}
+ const msgs=store.get("messages",[]);msgs.push({n,c,m,topic:document.getElementById("c-topic").value,at:Date.now()});store.set("messages",msgs);
+ e.textContent="";toast("Message sent — we'll reply within ~12 minutes in opening hours");
+ ["c-name","c-contact","c-msg"].forEach(id=>document.getElementById(id).value="")}
+</script></body></html>

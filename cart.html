@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your basket & checkout — FreshCart</title><meta name="description" content="FreshCart — farm-fresh groceries delivered across Dhaka in as little as 45 minutes.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚚 Free delivery on orders over ৳1,000 · Code <b>FRESH10</b> for 10% off</span><span>Open daily 7 AM – 11 PM · Hotline 16247</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Fresh<span>Cart</span></a>
+<div class="deliver">Delivering in 45 min<strong id="deliver-area">Dhanmondi, Dhaka</strong></div>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search tomatoes, milk, sourdough…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Basket<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Shop</a><a href="deals.html" class="">Deals</a><a href="plans.html" class="">Weekly Boxes</a><a href="recipes.html" class="">Recipes</a><a href="delivery.html" class="">Delivery</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="page-hero"><div class="wrap"><h1>Your basket</h1><p class="sub">Review items, pick a delivery slot and check out in under a minute.</p></div></div>
+<section class="wrap"><div id="cart-area"></div></section>
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Fresh<span>Cart</span></div><p style="margin-top:12px">Farm-fresh groceries from 340+ Bangladeshi partner farms, delivered across Dhaka in as little as 45 minutes — picked, packed and chilled with care since 2021.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All products</a><a href="deals.html">Today's deals</a><a href="plans.html">Weekly boxes</a><a href="recipes.html">Recipes</a></div>
+<div><h4>Help</h4><a href="delivery.html">Delivery areas & slots</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>FreshCart HQ</h4><p>House 12, Road 5, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>hello@freshcart.com.bd<br>Hotline: 16247 (7 AM – 11 PM)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> FreshCart Ltd. All prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="basket-ribbon"><span id="ribbon-text"></span><a href="cart.html">View basket →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+let slot=SLOTS[1], pay="bKash", promo=store.get("promo","");
+function renderCart(){
+ const ids=Object.keys(cart), area=document.getElementById("cart-area");
+ if(!ids.length){area.innerHTML=`<div class="empty"><div class="big">🧺</div><h2>Your basket is empty</h2><p style="margin:10px 0 20px">Fresh vegetables, warm bread and cold milk are one tap away.</p><a class="btn green" href="shop.html">Browse groceries</a></div>`;return}
+ const sub=cartTotal(), discount=promo==="FRESH10"?sub*0.10:promo==="FREEDEL"?0:0;
+ const fee=(sub>=1000||promo==="FREEDEL")?0:60, total=sub-discount+fee;
+ const left=Math.max(0,1000-sub);
+ area.innerHTML=`<div class="two-col"><div>
+ <div class="panel"><h3>Basket (${cartCount()} items)</h3>
+ ${ids.map(id=>{const p=byId(id);return `<div class="line-item"><img src="images/${p.img}" alt="${p.name}"><div class="grow"><a href="product.html?id=${p.id}" style="font-weight:700">${p.name}</a><small>${money(p.price)} · ${p.unit}</small></div><div data-stepper="${p.id}">${stepperHTML(p.id)}</div><b style="min-width:76px;text-align:right">${money(p.price*cart[id])}</b></div>`}).join("")}
+ <div style="margin-top:16px"><label class="f">Substitution preference</label>
+ <select id="subs"><option>Replace with similar item if unavailable</option><option>Call me before replacing</option><option>Refund unavailable items, no replacement</option></select></div>
+ <label class="f">Note for your picker (optional)</label>
+ <input type="text" id="picker-note" placeholder="e.g. Ripe mangoes please, no coriander"> </div>
+ <div class="panel" style="margin-top:20px"><h3>Delivery slot</h3><div class="slot-grid">
+ ${SLOTS.map(s=>`<button class="slot ${s===slot?"on":""}" onclick="slot='${s}';renderCart()">${s}</button>`).join("")}</div>
+ <label class="f">Delivery area</label><select id="area">${AREAS.map(a=>`<option>${a}</option>`).join("")}</select>
+ <label class="f">Full address</label><input type="text" id="address" placeholder="House, road, block, landmark">
+ <label class="f">Phone (for rider calls)</label><input type="tel" id="phone" placeholder="01XXXXXXXXX"></div>
+ </div>
+ <div class="panel"><h3>Order summary</h3>
+ ${left>0?`<p class="sub">Add <b>${money(left)}</b> more for free delivery</p><div class="free-bar"><i style="width:${Math.min(100,sub/10)}%"></i></div>`:`<p style="color:var(--green);font-weight:700">✓ You've unlocked free delivery</p>`}
+ <div class="summary-row"><span>Subtotal</span><b>${money(sub)}</b></div>
+ ${discount?`<div class="summary-row"><span>Promo FRESH10 (−10%)</span><b style="color:var(--green)">−${money(discount)}</b></div>`:""}
+ <div class="summary-row"><span>Delivery fee</span><b>${fee===0?"FREE":money(fee)}</b></div>
+ <div class="summary-row total"><span>Total</span><span>${money(total)}</span></div>
+ <label class="f">Promo code</label>
+ <div style="display:flex;gap:8px"><input type="text" id="promo-in" placeholder="FRESH10" value="${promo}"><button class="btn green" style="padding:11px 18px" onclick="applyPromo()">Apply</button></div>
+ <p class="sub" style="font-size:.85rem;margin-top:6px">Try FRESH10 (10% off) or FREEDEL (free delivery).</p>
+ <label class="f">Payment method</label>
+ <div class="radio-row">${["bKash","Nagad","Card","Cash on delivery"].map(m=>`<button class="radio-pill ${pay===m?"on":""}" onclick="pay='${m}';renderCart()">${m}</button>`).join("")}</div>
+ <button class="btn" style="width:100%;margin-top:22px" onclick="placeOrder(${total})">Place order · ${money(total)}</button>
+ <p class="sub" style="font-size:.85rem;margin-top:10px;text-align:center">You'll earn ${Math.floor(total/10)} FreshPoints with this order.</p>
+ </div></div>`;
+}
+function applyPromo(){const v=document.getElementById("promo-in").value.trim().toUpperCase();
+ if(["FRESH10","FREEDEL"].includes(v)){promo=v;store.set("promo",v);toast("Promo "+v+" applied")}else{promo="";store.set("promo","");toast("That code is not valid",false)}renderCart()}
+function placeOrder(total){
+ if(!requireAuth("cart.html"))return;
+ const address=document.getElementById("address").value.trim(), phone=document.getElementById("phone").value.trim();
+ if(address.length<8){toast("Please enter your full delivery address",false);return}
+ if(!/^01[3-9]\d{8}$/.test(phone)){toast("Enter a valid 11-digit mobile number (01XXXXXXXXX)",false);return}
+ const orders=store.get("orders",[]);
+ const order={id:"FC"+Date.now().toString().slice(-7),items:{...cart},total:Math.round(total),slot,pay,address,area:document.getElementById("area").value,phone,note:document.getElementById("picker-note").value,subs:document.getElementById("subs").value,placed:Date.now(),status:"Placed"};
+ orders.unshift(order);store.set("orders",orders);
+ store.set("points",store.get("points",0)+Math.floor(total/10));
+ cart={};saveCart();promo="";store.set("promo","");
+ document.getElementById("cart-area").innerHTML=`<div class="panel" style="text-align:center;padding:52px 30px"><div style="font-size:3.4rem">🎉</div>
+ <h2 style="margin:12px 0">Order ${order.id} confirmed!</h2>
+ <p class="sub">Arriving <b>${order.slot}</b> at ${order.address}, ${order.area}.<br>Payment: ${order.pay} · Total ${money(order.total)} · You earned ${Math.floor(total/10)} FreshPoints.</p>
+ <div style="margin-top:24px"><a class="btn green" href="dashboard.html">Track my order</a> <a class="btn ghost" href="shop.html">Keep shopping</a></div></div>`;
+ window.scrollTo(0,0);
+}
+window.onCartChange=()=>{if(document.getElementById("cart-area")&&Object.keys(cart).length)renderCart();else if(document.getElementById("cart-area")&&!document.querySelector(".panel h2"))renderCart()};
+renderCart();
+</script></body></html>

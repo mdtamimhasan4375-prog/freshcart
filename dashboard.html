@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My account — FreshCart</title><meta name="description" content="FreshCart — farm-fresh groceries delivered across Dhaka in as little as 45 minutes.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚚 Free delivery on orders over ৳1,000 · Code <b>FRESH10</b> for 10% off</span><span>Open daily 7 AM – 11 PM · Hotline 16247</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Fresh<span>Cart</span></a>
+<div class="deliver">Delivering in 45 min<strong id="deliver-area">Dhanmondi, Dhaka</strong></div>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search tomatoes, milk, sourdough…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Basket<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Shop</a><a href="deals.html" class="">Deals</a><a href="plans.html" class="">Weekly Boxes</a><a href="recipes.html" class="">Recipes</a><a href="delivery.html" class="">Delivery</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="page-hero"><div class="wrap"><h1 id="dash-title">My account</h1><p class="sub">Orders, favourites, weekly boxes and FreshPoints in one place.</p></div></div>
+<section class="wrap"><div id="dash"></div></section>
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Fresh<span>Cart</span></div><p style="margin-top:12px">Farm-fresh groceries from 340+ Bangladeshi partner farms, delivered across Dhaka in as little as 45 minutes — picked, packed and chilled with care since 2021.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All products</a><a href="deals.html">Today's deals</a><a href="plans.html">Weekly boxes</a><a href="recipes.html">Recipes</a></div>
+<div><h4>Help</h4><a href="delivery.html">Delivery areas & slots</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>FreshCart HQ</h4><p>House 12, Road 5, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>hello@freshcart.com.bd<br>Hotline: 16247 (7 AM – 11 PM)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> FreshCart Ltd. All prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="basket-ribbon"><span id="ribbon-text"></span><a href="cart.html">View basket →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+const user=currentUser();
+if(!user){document.getElementById("dash").innerHTML=`<div class="empty"><div class="big">👋</div><h2>Sign in to see your account</h2><p style="margin:10px 0 20px">Track orders, reorder favourites and manage your weekly box.</p><a class="btn green" href="login.html?next=dashboard.html">Sign in</a> <a class="btn ghost" href="signup.html">Create account</a></div>`}
+else{
+ document.getElementById("dash-title").textContent="Hello, "+user.name.split(" ")[0];
+ let tab="orders";
+ const STAGES=["Placed","Picking","Packed","On the way","Delivered"];
+ function stageOf(o){const mins=(Date.now()-o.placed)/60000;return mins<2?0:mins<8?1:mins<15?2:mins<40?3:4}
+ function render(){
+  const orders=store.get("orders",[]),points=store.get("points",0),subs=store.get("subs",[]);
+  const spent=orders.reduce((a,o)=>a+o.total,0);
+  let body="";
+  if(tab==="orders"){
+   body=orders.length?orders.map(o=>{const st=stageOf(o);const items=Object.entries(o.items);
+    return `<div class="order"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+    <b>Order ${o.id}</b><span class="sub">${new Date(o.placed).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})} · ${o.slot}</span></div>
+    <div class="timeline">${STAGES.map((s,i)=>`<div class="${i<=st?"done":""}">${s}</div>`).join("")}</div>
+    <p class="sub" style="font-size:.92rem">${items.map(([id,q])=>byId(id)?byId(id).name+" ×"+q:"").join(" · ")}</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:10px">
+    <span><b>${money(o.total)}</b> <span class="sub">· ${o.pay} · ${o.area}</span></span>
+    <span><button class="btn ghost" style="padding:9px 18px" onclick="reorder('${o.id}')">Reorder</button>
+    ${st<2?`<button class="btn" style="padding:9px 18px" onclick="cancelOrder('${o.id}')">Cancel order</button>`:""}</span></div></div>`}).join("")
+   :`<div class="empty"><div class="big">🧺</div><h3>No orders yet</h3><p style="margin:8px 0 18px">Your first basket is 45 minutes from your door.</p><a class="btn green" href="shop.html">Start shopping</a></div>`;
+  }else if(tab==="favourites"){
+   const favs=wish.map(byId).filter(Boolean);
+   body=favs.length?`<div class="grid" style="grid-template-columns:repeat(3,1fr)">${favs.map(cardHTML).join("")}</div>`
+   :`<div class="empty"><div class="big">♥</div><h3>No favourites yet</h3><p style="margin:8px 0 18px">Tap the heart on any product to save it here for one-tap reordering.</p><a class="btn green" href="shop.html">Browse products</a></div>`;
+  }else if(tab==="boxes"){
+   body=subs.length?subs.map(s=>`<div class="order"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center">
+    <div><b>${s.id==="veg"?"Seasonal Veg Box":s.id==="family"?"Family Essentials Box":"Fruit Lovers Box"}</b>
+    <p class="sub">${s.active?"Active — next box this Friday":"Paused"} · member since ${new Date(s.since).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</p></div>
+    <button class="btn ${s.active?"ghost":"green"}" style="padding:10px 20px" onclick="toggleSub('${s.id}')">${s.active?"Pause box":"Resume box"}</button></div></div>`).join("")
+   :`<div class="empty"><div class="big">📦</div><h3>No weekly box yet</h3><p style="margin:8px 0 18px">Seasonal vegetables every Friday from ৳899.</p><a class="btn green" href="plans.html">See weekly boxes</a></div>`;
+  }else{
+   const users=store.get("users",{}),me=users[user.email]||{};
+   body=`<div class="panel"><h3>Profile settings</h3>
+   <label class="f">Full name</label><input type="text" id="s-name" value="${user.name}">
+   <label class="f">Email</label><input type="email" value="${user.email}" disabled>
+   <label class="f">Mobile</label><input type="tel" id="s-phone" value="${me.phone||""}">
+   <label class="f">Default delivery area</label><select id="s-area">${AREAS.map(a=>`<option ${store.get("defArea","Dhanmondi")===a?"selected":""}>${a}</option>`).join("")}</select>
+   <label class="f">Saved address</label><input type="text" id="s-address" value="${store.get("defAddress","")}" placeholder="House, road, block">
+   <button class="btn green" style="margin-top:20px" onclick="saveSettings()">Save changes</button>
+   <button class="btn" style="margin-top:20px" onclick="logout()">Sign out</button></div>`;
+  }
+  document.getElementById("dash").innerHTML=`
+  <div class="kpis"><div class="kpi"><b>${orders.length}</b><span>Orders placed</span></div>
+  <div class="kpi"><b>${money(spent)}</b><span>Total spent</span></div>
+  <div class="kpi"><b>${points.toLocaleString()}</b><span>FreshPoints (= ${money(points/10)} off)</span></div>
+  <div class="kpi"><b>${wish.length}</b><span>Favourite products</span></div></div>
+  <div class="dash-grid"><div class="side-nav">
+  ${[["orders","📦 My orders"],["favourites","♥ Favourites"],["boxes","🗓 Weekly boxes"],["settings","⚙ Settings"]].map(([t,l])=>`<button class="${tab===t?"on":""}" onclick="tab='${t}';render()">${l}</button>`).join("")}
+  </div><div>${body}</div></div>`;
+ }
+ window.render=render;
+ window.reorder=id=>{const o=store.get("orders",[]).find(x=>x.id===id);if(!o)return;
+  Object.entries(o.items).forEach(([pid,q])=>cart[pid]=(cart[pid]||0)+q);saveCart();toast("Order "+id+" added back to your basket");setTimeout(()=>location.href="cart.html",700)};
+ window.cancelOrder=id=>{store.set("orders",store.get("orders",[]).filter(o=>o.id!==id));toast("Order "+id+" cancelled — refund issued to your payment method");render()};
+ window.toggleSub=id=>{const subs=store.get("subs",[]);const s=subs.find(x=>x.id===id);if(s){s.active=!s.active;store.set("subs",subs);toast(s.active?"Box resumed — see you Friday":"Box paused")}render()};
+ window.saveSettings=()=>{const name=document.getElementById("s-name").value.trim(),phone=document.getElementById("s-phone").value.trim();
+  if(name.length<2){toast("Please enter your name",false);return}
+  if(phone&&!/^01[3-9]\d{8}$/.test(phone)){toast("Enter a valid 11-digit mobile number",false);return}
+  const users=store.get("users",{});if(users[user.email]){users[user.email].name=name;users[user.email].phone=phone;store.set("users",users)}
+  store.set("session",{name,email:user.email});store.set("defArea",document.getElementById("s-area").value);
+  store.set("defAddress",document.getElementById("s-address").value.trim());toast("Settings saved");render()};
+ window.logout=()=>{localStorage.removeItem("fc_session");toast("Signed out — see you soon");setTimeout(()=>location.href="index.html",600)};
+ render();
+}
+</script></body></html>

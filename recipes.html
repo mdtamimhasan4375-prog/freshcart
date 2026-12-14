@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recipes — FreshCart</title><meta name="description" content="FreshCart — farm-fresh groceries delivered across Dhaka in as little as 45 minutes.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚚 Free delivery on orders over ৳1,000 · Code <b>FRESH10</b> for 10% off</span><span>Open daily 7 AM – 11 PM · Hotline 16247</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Fresh<span>Cart</span></a>
+<div class="deliver">Delivering in 45 min<strong id="deliver-area">Dhanmondi, Dhaka</strong></div>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search tomatoes, milk, sourdough…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Basket<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Shop</a><a href="deals.html" class="">Deals</a><a href="plans.html" class="">Weekly Boxes</a><a href="recipes.html" class="active">Recipes</a><a href="delivery.html" class="">Delivery</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="page-hero"><div class="wrap"><h1>Recipes</h1><p class="sub">Weeknight heroes from the FreshCart kitchen — every ingredient one tap from your basket.</p></div></div>
+<section class="wrap"><div class="toolbar"><div class="grow"><input type="text" id="q" placeholder="Search recipes…"></div>
+<select id="level"><option value="">All levels</option><option>Easy</option><option>Medium</option></select></div>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)" id="grid"></div></section>
+<div class="modal-bg" id="modal-bg"><div class="modal" id="modal"></div></div>
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Fresh<span>Cart</span></div><p style="margin-top:12px">Farm-fresh groceries from 340+ Bangladeshi partner farms, delivered across Dhaka in as little as 45 minutes — picked, packed and chilled with care since 2021.</p></div>
+<div><h4>Shop</h4><a href="shop.html">All products</a><a href="deals.html">Today's deals</a><a href="plans.html">Weekly boxes</a><a href="recipes.html">Recipes</a></div>
+<div><h4>Help</h4><a href="delivery.html">Delivery areas & slots</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>FreshCart HQ</h4><p>House 12, Road 5, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>hello@freshcart.com.bd<br>Hotline: 16247 (7 AM – 11 PM)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> FreshCart Ltd. All prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="basket-ribbon"><span id="ribbon-text"></span><a href="cart.html">View basket →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+function render(){const q=document.getElementById("q").value.toLowerCase(),lv=document.getElementById("level").value;
+ const list=RECIPES.filter(r=>(!lv||r.level===lv)&&r.name.toLowerCase().includes(q));
+ document.getElementById("grid").innerHTML=list.map(r=>`<article class="card"><a class="card-img" href="#" onclick="openRecipe('${r.id}');return false"><img src="images/${r.img}" alt="${r.name}"></a>
+ <div class="card-body"><span class="cat">${r.time} · ${r.level} · Serves ${r.serves}</span>
+ <a class="card-name" href="#" onclick="openRecipe('${r.id}');return false">${r.name}</a>
+ <p class="sub" style="font-size:.92rem">${r.text}</p>
+ <button class="btn green" style="margin-top:12px" onclick="addAll('${r.id}')">Add all ingredients · ${money(r.items.reduce((a,id)=>a+byId(id).price,0))}</button></div></article>`).join("")
+ ||'<p class="sub">No recipes match — try another search.</p>'}
+function openRecipe(id){const r=RECIPES.find(x=>x.id===id);
+ document.getElementById("modal").innerHTML=`<img src="images/${r.img}" alt="${r.name}" style="width:100%;height:240px;object-fit:cover;border-radius:14px">
+ <h2 style="margin:16px 0 4px">${r.name}</h2><p class="sub">${r.time} · ${r.level} · Serves ${r.serves}</p><p style="margin:12px 0">${r.text}</p>
+ <h3 style="margin:16px 0 8px">Ingredients from FreshCart</h3>
+ ${r.items.map(i=>{const p=byId(i);return `<div class="line-item"><img src="images/${p.img}" alt="${p.name}"><div class="grow"><b>${p.name}</b><small>${money(p.price)}</small></div><div data-stepper="${p.id}">${stepperHTML(p.id)}</div></div>`}).join("")}
+ <div style="display:flex;gap:10px;margin-top:20px"><button class="btn" style="flex:1" onclick="addAll('${r.id}')">Add all to basket</button>
+ <button class="btn ghost" onclick="document.getElementById('modal-bg').classList.remove('open')">Close</button></div>`;
+ document.getElementById("modal-bg").classList.add("open")}
+function addAll(id){const r=RECIPES.find(x=>x.id===id);r.items.forEach(i=>cart[i]=(cart[i]||0)+1);saveCart();refreshSteppers();toast(r.items.length+" ingredients added for "+r.name)}
+document.getElementById("modal-bg").addEventListener("click",e=>{if(e.target.id==="modal-bg")e.target.classList.remove("open")});
+["q","level"].forEach(id=>document.getElementById(id).addEventListener("input",render));render();
+</script></body></html>
